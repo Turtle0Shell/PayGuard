@@ -1,0 +1,10 @@
+pyspark==3.5.10
+pandas
+numpy
+pyarrow
+matplotlib
+seaborn
+kafka-python-ng
+jupyterlab==4.3.5
+faker
+

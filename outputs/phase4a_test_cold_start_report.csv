@@ -1,0 +1,4 @@
+Slice,Rows,Frauds,PR-AUC,ROC-AUC,Precision,Recall,F1,FPR (%),Fraud $ Caught (%),Fraud $ Prevented
+Overall Test Stream (20%),4793778,4833,0.1707,0.9753,0.1361,0.4165,0.2052,0.2668,41.86,182398.92
+Known Stores (Seen in First 80%),4774086,4764,0.2015,0.9765,0.1726,0.4087,0.2427,0.1957,41.42,178844.97
+"Cold-Start Stores (8,930 Unseen)",19692,69,0.1358,0.9566,0.0188,0.9565,0.0369,17.5559,89.39,3553.95

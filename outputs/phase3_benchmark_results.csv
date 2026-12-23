@@ -1,0 +1,19 @@
+engine,scale_label,rows,elapsed_sec,notes
+PySpark DataFrame (CSV),100k,100000,1.16,Full CSV scan
+PySpark RDD (CSV),100k,100000,0.844,mapPartitions + reduceByKey
+Pandas (Local),100k,100000,0.142,In-memory single-core
+PySpark DataFrame (CSV),1m,1000000,0.929,Full CSV scan
+PySpark RDD (CSV),1m,1000000,1.034,mapPartitions + reduceByKey
+Pandas (Local),1m,1000000,1.098,In-memory single-core
+PySpark DataFrame (CSV),5m,5000000,1.79,Full CSV scan
+PySpark RDD (CSV),5m,5000000,2.624,mapPartitions + reduceByKey
+Pandas (Local),5m,5000000,5.758,In-memory single-core
+PySpark DataFrame (CSV),24.4m,24386900,8.132,Full CSV scan
+PySpark RDD (CSV),24.4m,24386900,12.38,mapPartitions + reduceByKey
+Pandas (Local),24.4m,24386900,26.0,Out-of-core chunked (500K chunks; avoids OOM)
+PySpark DataFrame (Silver Parquet),24.4m,24386900,1.69,Columnar Parquet + pruning
+Hadoop MapReduce (Combiner),100k,100000,15.878,YARN Streaming (combiner=yes)
+Hadoop MapReduce (Combiner),1m,1000000,19.492,YARN Streaming (combiner=yes)
+Hadoop MapReduce (No Combiner),1m,1000000,19.109,YARN Streaming (combiner=no)
+Hadoop MapReduce (Combiner),5m,5000000,24.086,YARN Streaming (combiner=yes)
+Hadoop MapReduce (Combiner),24.4m,24386900,85.837,YARN Streaming (combiner=yes)

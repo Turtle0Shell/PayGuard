@@ -1,0 +1,15 @@
+FROM apache/spark:3.5.10-java17-python3
+
+USER root
+RUN pip install --no-cache-dir \
+    jupyterlab==4.3.5 \
+    pandas \
+    numpy \
+    pyarrow \
+    matplotlib \
+    seaborn \
+    kafka-python-ng\
+    faker
+
+
+USER spark

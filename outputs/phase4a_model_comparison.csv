@@ -1,0 +1,5 @@
+model,train_sec,val_eval_sec,val_pr_auc,val_card_present_pr_auc,val_roc_auc
+"GBT Tuned (60 iters, d=5)",34.53,45.18,0.20784,0.05934,0.9497
+"GBT Baseline (40 iters, d=4)",21.55,38.13,0.18361,0.04244,0.94861
+"Random Forest (60 trees, d=8)",13.49,66.64,0.04329,0.00874,0.94038
+Logistic Regression (L2),8.35,68.6,0.01854,0.00774,0.8471

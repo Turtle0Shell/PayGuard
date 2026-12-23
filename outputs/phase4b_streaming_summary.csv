@@ -1,0 +1,3 @@
+is_unseen_store,events_scored,actual_frauds,tp_alert,tp_tiered,fp_tiered,fn_tiered,avg_latency_ms,p95_latency_ms,fraud_usd_flagged,segment,tiered_precision,tiered_recall
+1,4000,24,24,24,1349,0,3288.9,5669,1295.05,Cold-Start Stores (Unseen),0.0175,1.0
+0,16000,24,6,6,52,18,3288.8,5670,216.04,Known Stores (gateways 1–4),0.1034,0.25

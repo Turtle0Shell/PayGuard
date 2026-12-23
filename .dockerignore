@@ -1,0 +1,35 @@
+# ─── Git & Local Python Environment ───
+.git
+.gitignore
+.gitattributes
+.venv
+venv
+env
+__pycache__
+*.py[cod]
+
+# ─── Large Data & Runtime Bind-Mounted Folders ───
+# Excluded from `docker build` only; still mounted at runtime via docker-compose.yml
+raw_data
+notebooks
+outputs
+mapreduce
+streaming
+scripts
+checkpoints
+spark-warehouse
+metastore_db
+
+# ─── Logs, Secrets, Docs & IDE/OS Files ───
+*.log
+logs
+.env
+.env.*
+*.md
+*.pdf
+.ipynb_checkpoints
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+Desktop.ini

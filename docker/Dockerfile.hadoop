@@ -1,0 +1,12 @@
+FROM apache/hadoop:3.4.2-lean
+
+USER root
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends python3 && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY docker/hadoop-conf/*.xml /opt/hadoop/etc/hadoop/
+RUN mkdir -p /tmp/hadoop-hdfs/namenode /tmp/hadoop-hdfs/datanode && \
+    chown -R hadoop:users /tmp/hadoop-hdfs
+
+USER hadoop

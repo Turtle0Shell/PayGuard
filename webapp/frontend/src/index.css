@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #050811;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom SOC Panel & Surface Elevation */
+.soc-panel {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(10, 15, 29, 0.96) 100%);
+  border: 1px solid rgba(51, 65, 85, 0.65);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.soc-card {
+  background: rgba(13, 20, 36, 0.88);
+  border: 1px solid rgba(51, 65, 85, 0.55);
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Projector / Presentation Mode High-Contrast Overrides */
+html.projector-mode {
+  font-size: 17.5px;
+}
+
+html.projector-mode body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.projector-mode .soc-panel,
+html.projector-mode .soc-card {
+  background: #070c18 !important;
+  border-color: rgba(148, 163, 184, 0.55) !important;
+}
+
+html.projector-mode .text-slate-400,
+html.projector-mode .text-slate-500 {
+  color: #e2e8f0 !important;
+}
+
+html.projector-mode .text-slate-300 {
+  color: #f8fafc !important;
+}
+
+html.projector-mode .projector-hide {
+  display: none !important;
+}
+
+/* Custom Dark Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070b14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Custom Range Slider for Phase 4A Decision Threshold Simulator */
+input[type='range'].soc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    #334155 0%,
+    #334155 52.9%,
+    #06b6d4 52.9%,
+    #f59e0b 70.6%,
+    #ef4444 82.4%,
+    #dc2626 100%
+  );
+  outline: none;
+}
+
+input[type='range'].soc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f8fafc;
+  border: 3px solid #38bdf8;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].soc-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}

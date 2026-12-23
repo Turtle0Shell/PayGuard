@@ -1,0 +1,201 @@
+services:
+  # ──────────────────── HADOOP HDFS + YARN ────────────────────
+  namenode:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.hadoop
+    container_name: payguard-namenode
+    hostname: namenode
+    command: >
+      bash -c "if [ ! -d /tmp/hadoop-hdfs/namenode/current ]; then
+        hdfs namenode -format -force -nonInteractive;
+      fi && hdfs namenode"
+    ports:
+      - "9870:9870"   # HDFS NameNode Web UI
+      - "9000:9000"   # HDFS RPC
+    volumes:
+      - hdfs_namenode:/tmp/hadoop-hdfs/namenode
+      - ./mapreduce:/mapreduce
+    networks:
+      - payguard-net
+
+  datanode:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.hadoop
+    container_name: payguard-datanode
+    hostname: datanode
+    command: hdfs datanode
+    depends_on:
+      - namenode
+    ports:
+      - "9864:9864"   # DataNode Web UI
+    volumes:
+      - hdfs_datanode:/tmp/hadoop-hdfs/datanode
+    networks:
+      - payguard-net
+
+  resourcemanager:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.hadoop
+    container_name: payguard-resourcemanager
+    hostname: resourcemanager
+    command: yarn resourcemanager
+    depends_on:
+      - namenode
+      - datanode
+    ports:
+      - "8088:8088"   # YARN ResourceManager Web UI
+    volumes:
+      - ./mapreduce:/mapreduce
+    networks:
+      - payguard-net
+
+  nodemanager:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.hadoop
+    container_name: payguard-nodemanager
+    hostname: nodemanager
+    command: yarn nodemanager
+    depends_on:
+      - resourcemanager
+    ports:
+      - "8042:8042"   # NodeManager Web UI
+    networks:
+      - payguard-net
+
+  hdfs-init:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.hadoop
+    container_name: payguard-hdfs-init
+    depends_on:
+      - namenode
+      - datanode
+    environment:
+      RAW_DATA_DIR: /raw_data
+    command: bash /scripts/init_hdfs.sh
+    volumes:
+      - ./raw_data:/raw_data
+      - ./scripts:/scripts:ro
+    networks:
+      - payguard-net
+
+  # ──────────────────── APACHE SPARK 3.5.10 (STANDALONE) ────────────────────
+  spark-master:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.spark
+    container_name: payguard-spark-master
+    hostname: spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    ports:
+      - "8080:8080"   # Spark Master Web UI
+      - "7077:7077"   # Spark Master URL
+    networks:
+      - payguard-net
+
+  spark-worker-1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.spark
+    container_name: payguard-spark-worker-1
+    hostname: spark-worker-1
+    depends_on:
+      - spark-master
+    environment:
+      SPARK_WORKER_CORES: 2
+      SPARK_WORKER_MEMORY: 2g
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    ports:
+      - "8081:8081"
+    networks:
+      - payguard-net
+
+  spark-worker-2:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.spark
+    container_name: payguard-spark-worker-2
+    hostname: spark-worker-2
+    depends_on:
+      - spark-master
+    environment:
+      SPARK_WORKER_CORES: 2
+      SPARK_WORKER_MEMORY: 2g
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    ports:
+      - "8082:8081"
+    networks:
+      - payguard-net
+
+  jupyter:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.spark
+    container_name: payguard-jupyter
+    hostname: jupyter
+    depends_on:
+      - spark-master
+      - namenode
+    working_dir: /workspace
+    environment:
+      HOME: /tmp
+      JUPYTER_CONFIG_DIR: /tmp/.jupyter
+      JUPYTER_DATA_DIR: /tmp/.local/share/jupyter
+      JUPYTER_RUNTIME_DIR: /tmp/.local/share/jupyter/runtime
+      IPYTHONDIR: /tmp/.ipython
+      HADOOP_USER_NAME: hadoop
+      SPARK_HOME: /opt/spark
+      PYSPARK_PYTHON: python3
+    command: >
+      bash -c 'export PYTHONPATH="/opt/spark/python:$$(echo /opt/spark/python/lib/py4j-*.zip)" &&
+      exec jupyter lab --ip=0.0.0.0 --port=8888 --no-browser
+      --ServerApp.token="" --ServerApp.password=""'
+    ports:
+      - "8888:8888"   # JupyterLab
+      - "4040:4040"   # Active Spark Job UI
+    volumes:
+      - ./notebooks:/workspace/notebooks
+      - ./streaming:/workspace/streaming
+      - ./outputs:/workspace/outputs
+      - ./raw_data:/workspace/raw_data:ro
+    networks:
+      - payguard-net
+
+  # ──────────────────── APACHE KAFKA 4.4 (KRAFT) ────────────────────
+  kafka:
+    image: apache/kafka:4.4.0
+    container_name: payguard-kafka
+    hostname: kafka
+    ports:
+      - "29092:29092" # Host access (for local tests)
+    environment:
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,EXTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_NUM_PARTITIONS: 4
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    networks:
+      - payguard-net
+
+volumes:
+  hdfs_namenode:
+  hdfs_datanode:
+  kafka_data:
+
+networks:
+  payguard-net:
+    driver: bridge

@@ -1,0 +1,55 @@
+# ─── Raw Data (ignore large transactions CSV, archives & temp extracts) ───
+raw_data/credit_card_transactions-ibm_v2.csv
+raw_data/card_transaction.v1.csv
+raw_data/*.tgz
+raw_data/*.tar.gz
+raw_data/*.zip
+raw_data/_tmp_*
+raw_data/transactions/
+
+# ─── Big Data Outputs, Spark & Model Artifacts ───
+*.parquet
+*.orc
+*.avro
+*.crc
+_SUCCESS
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoints/
+
+# ─── Python & Virtual Environments ───
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ─── Jupyter Notebooks ───
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ─── Secrets & Logs ───
+.env
+.env.*
+*.log
+logs/
+
+# ─── IDEs & OS Files (Ubuntu Linux & Windows) ───
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ─── Web App (Frontend & Local Virtualenvs) ───
+webapp/.venv/
+webapp/frontend/node_modules/
+webapp/frontend/dist/
+webapp/frontend/.vite/
