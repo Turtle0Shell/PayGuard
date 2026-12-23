@@ -11,5 +11,5 @@ RUN pip install --no-cache-dir \
     kafka-python-ng\
     faker
 
-
+ENV PATH="/opt/spark/bin:/opt/spark/sbin:${PATH}"
 USER spark
