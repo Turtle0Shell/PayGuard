@@ -319,8 +319,9 @@ docker exec payguard-jupyter bash -c \
 #### Step 1: Prepare Chronological Multi-Gateway Replay Feeds (if not already in `streaming/replay_data/`)
 ```bash
 docker exec payguard-jupyter bash -c \
-  'export PYTHONPATH="/opt/spark/python:$(echo /opt/spark/python/lib/py4j-*.zip)" && \
-   spark-submit --master spark://spark-master:7077 /workspace/streaming/prepare_replay_feed.py'
+  'export PATH="/opt/spark/bin:$PATH" && \
+   export PYTHONPATH="/opt/spark/python:$(echo /opt/spark/python/lib/py4j-*.zip)" && \
+   /opt/spark/bin/spark-submit --master spark://spark-master:7077 /workspace/streaming/prepare_replay_feed.py'
 ```
 
 #### Step 2A (Recommended): Launch All 3 Terminals Automatically via the Web App
@@ -331,11 +332,12 @@ See [Section 7: Interactive Defense Command Center Web App](#7-interactive-defen
 - **Terminal 1 — Spark Structured Streaming Fraud Detector:**
   ```bash
   docker exec -it payguard-jupyter bash -c \
-    'export PYTHONPATH="/opt/spark/python:$(echo /opt/spark/python/lib/py4j-*.zip)" && \
-     spark-submit --master spark://spark-master:7077 \
-       --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.10 \
-       --conf spark.jars.ivy=/tmp/.ivy2 \
-       /workspace/streaming/stream_fraud_detector.py'
+  'export PATH="/opt/spark/bin:$PATH" && \
+   export PYTHONPATH="/opt/spark/python:$(echo /opt/spark/python/lib/py4j-*.zip)" && \
+   /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+     --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.10 \
+     --conf spark.jars.ivy=/tmp/.ivy2 \
+     /workspace/streaming/stream_fraud_detector.py'
   ```
   *Wait until Terminal 1 prints:* `[LIVE] PayGuard Structured Streaming is ACTIVE. Waiting for Kafka transactions...`
 
