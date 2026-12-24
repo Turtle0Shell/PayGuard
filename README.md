@@ -523,7 +523,7 @@ docker compose up -d --build
 | Student ID | Team Member |
 | :--- | :--- |
 | `23011541` | مصطفى طه محمد (Moustafa Taha Mohamed) |
-| `23011439` | مازن أحمد سليمان | (Mazen Ahmed Soliman) |
+| `23011439` | مازن أحمد سليمان (Mazen Ahmed Soliman) |
 | `23011193` | أدهم محمد عجمي |
 | `23011234` | باسل أحمد ممدوح |
 | `2401245438` | عمر عماد حمدي |
